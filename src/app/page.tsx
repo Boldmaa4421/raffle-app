@@ -147,27 +147,12 @@ export default async function HomePage() {
                       </div>
                     </div>
 
-                    <div className="mt-2 flex items-center justify-between gap-3">
-                      <div className="text-white/70 text-sm">Олгосон код</div>
-                      <div className="font-extrabold">
-                        {sold}
-                        {total ? (
-                          <span className="text-white/60 font-semibold"> / {total}</span>
-                        ) : null}
-                      </div>
-                    </div>
-
                     {soldPct !== null && total !== null && (
                       <div className="mt-3">
-                        <div className="flex items-center justify-between text-xs text-white/70">
-                          <div>
-                            Эрх үлдлээ:{" "}
-                            <span className="text-white font-bold">
-                              {remaining}
-                            </span>
-                          </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <div className="text-white/70">Ирц</div>
                           <div className="font-extrabold text-amber-300">
-                            Ирц: {soldPct}%
+                            {soldPct}%
                           </div>
                         </div>
 
