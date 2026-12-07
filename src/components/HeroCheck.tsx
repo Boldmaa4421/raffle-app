@@ -38,6 +38,11 @@ export default function HeroCheck({
     e.preventDefault();
     setError("");
     setData(null);
+    // Идэвхтэй сугалаа байхгүй бол бүх сугалаанаас хайхгүй
+    if (!raffleId) {
+      setError("Одоогоор явагдаж буй сугалаа алга байна.");
+      return;
+    }
     const p = phone.trim();
     if (!p) {
       setError("Утасны дугаар оруулна уу");
@@ -113,7 +118,11 @@ export default function HeroCheck({
               <SearchIcon /> {loading ? "..." : "Шалгах"}
             </button>
           </form>
-          <p className="mt-2.5 text-xs text-white/45">Гүйлгээний утга дээр бичсэн утасны дугаараа оруулна уу</p>
+          <p className="mt-2.5 text-xs text-white/45">
+            {raffleId
+              ? "Гүйлгээний утга дээр бичсэн утасны дугаараа оруулна уу"
+              : "Одоогоор явагдаж буй сугалаа алга байна. Сугалааныхаа картын «Код шалгах» товчоор шалгана уу."}
+          </p>
 
           {error && <div className="mt-4 text-sm text-red-300">{error}</div>}
 
@@ -141,7 +150,7 @@ export default function HeroCheck({
                       Таны авсан нийт сугалаа: <b className="text-lg text-white">{data.codes}</b>
                     </div>
                     <div className="mt-3 text-sm font-bold text-amber-200">Сугалаанд оролцох кодууд:</div>
-                    <div className="mt-2 max-h-72 overflow-y-auto space-y-3 pr-1">
+                    <div className="mt-2 space-y-3">
                       {data.groups.map((g, i) => (
                         <div key={i}>
                           <div className="flex items-center justify-between text-xs text-white/50">

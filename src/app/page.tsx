@@ -47,11 +47,9 @@ export default async function HomePage() {
     },
   });
 
-  // Hero-гийн "Сугалаа шалгах": хамгийн сүүлд эхэлсэн, ирц нь дүүрээгүй сугалаа
-  const currentRaffle =
-    raffles.find(
-      (r: any) => typeof r.totalTickets !== "number" || (r._count.tickets ?? 0) < r.totalTickets
-    ) ?? null;
+  // Hero-гийн "Сугалаа шалгах": ЗӨВХӨН хамгийн сүүлд эхэлсэн сугалаа (дүүрсэн ч гэсэн).
+  // Өмнөх сугалаанууд руу хэзээ ч шилжихгүй.
+  const currentRaffle: any = raffles[0] ?? null;
 
   return (
     <main className="relative min-h-screen text-white overflow-hidden bg-black">

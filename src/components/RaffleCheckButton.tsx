@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 function formatMNT(n: number) {
   return new Intl.NumberFormat("mn-MN").format(n) + "₮";
@@ -122,8 +123,9 @@ export default function RaffleCheckButton({
         Код шалгах
       </button>
 
-      {/* POPUP */}
-      {open && (
+      {/* POPUP — body руу portal-оор гаргана: картын backdrop-blur нь fixed цонхыг
+          карт дотор хорьж, утсан дээр гүйлгэхэд саад болдог */}
+      {open && createPortal(
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70"
           onClick={close}
@@ -259,7 +261,8 @@ export default function RaffleCheckButton({
               <div style={{ height: "max(env(safe-area-inset-bottom), 12px)" }} />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
