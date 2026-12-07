@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewYearBackground, SnowLayer } from "@/components/NewYearDecor";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -16,12 +17,10 @@ export default async function WinnersPage() {
 
   return (
     <main className="relative min-h-screen text-white overflow-hidden bg-black">
-      <div
-        className="absolute inset-0 bg-cover bg-center scale-105 brightness-[0.82] contrast-[1.05]"
-        style={{ backgroundImage: "url('/coverSugalaaWeb.jpg')" }}
-      />
-      <div className="absolute inset-0 bg-black/60" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+      {/* Шинэ жилийн минимал дэвсгэр + бүх хуудсаар унах цас */}
+      <NewYearBackground />
+      <SnowLayer />
+
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-8 lg:py-12">
         {/* Top bar */}
