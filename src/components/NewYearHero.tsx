@@ -29,8 +29,18 @@ export default function NewYearHero({ current }: { current: CurrentRaffle }) {
             Шинэ Оноо
           </span>
           <span className="mt-1 block text-[1.55rem] leading-[1.2] sm:text-3xl md:text-4xl xl:text-5xl sm:whitespace-nowrap">
-            <span className="ny-gold-text">Шинэ Машинтай угтацгаая</span>{" "}
-            <span className="whitespace-nowrap">🚗🐎</span>
+            {/* Компьютер: "Шинэ Машинтай угтацгаая 🚗🐎" */}
+            <span className="hidden sm:inline">
+              <span className="ny-gold-text">Шинэ Машинтай угтацгаая</span>{" "}
+              <span className="whitespace-nowrap">🚗🐎</span>
+            </span>
+            {/* Утас: "Шинэ Машинтай" / "🚗 угтацгаая 🐎" */}
+            <span className="sm:hidden">
+              <span className="ny-gold-text">Шинэ Машинтай</span>
+              <span className="block whitespace-nowrap">
+                🚗 <span className="ny-gold-text">угтацгаая</span> 🐎
+              </span>
+            </span>
           </span>
         </h1>
 

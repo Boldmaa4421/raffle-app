@@ -7,6 +7,7 @@ import RaffleCheckButton from "@/components/RaffleCheckButton";
 import CopyAccountButton from "@/components/CopyAccountButton";
 import NewYearHero from "@/components/NewYearHero";
 import SiteBrand from "@/components/SiteBrand";
+import MobileMenu from "@/components/MobileMenu";
 import { NewYearBackground, SnowLayer } from "@/components/NewYearDecor";
 import { prisma } from "@/lib/prisma";
 
@@ -61,10 +62,13 @@ export default async function HomePage() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-8 lg:py-12">
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div className="flex items-center justify-between gap-3 sm:gap-4 sm:flex-wrap">
           <SiteBrand />
 
-          <div className="flex items-center gap-3">
+          {/* Утсан дээр: 3 зураастай цэс */}
+          <MobileMenu />
+
+          <div className="hidden sm:flex items-center gap-3">
             <Link
               href="/winners"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 backdrop-blur px-4 py-2 text-sm font-bold text-white/85 hover:bg-white/10 transition"
@@ -94,7 +98,7 @@ export default async function HomePage() {
         />
 
         {/* RAFFLES LIST */}
-        <div className="mt-10">
+        <div id="raffles" className="mt-10 scroll-mt-6">
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <h2 className="text-xl sm:text-2xl font-extrabold">
               🚗 Одоогоор манайд идэвхтэй сугалаанууд
