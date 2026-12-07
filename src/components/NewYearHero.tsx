@@ -26,9 +26,7 @@ export default function NewYearHero({ current }: { current: CurrentRaffle }) {
 
         <h1 className="mt-5 font-black tracking-tight">
           <span className="block text-[2.3rem] leading-[1.1] sm:text-5xl xl:text-6xl">
-            Шинэ
-            <DecoTree className="ny-inline-tree" lights={false} />
-            Оноо
+            Шинэ Оноо
           </span>
           <span className="mt-1 block text-[1.55rem] leading-[1.2] sm:text-3xl md:text-4xl xl:text-5xl sm:whitespace-nowrap">
             <span className="ny-gold-text">Шинэ Машинтай угтацгаая</span>{" "}

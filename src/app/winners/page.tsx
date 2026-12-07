@@ -110,7 +110,7 @@ export default async function WinnersPage() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-sm text-white/60">
-          © {new Date().getFullYear()} Хурдан морь сугалаат худалдаа. Бүх эрх хуулиар хамгаалагдсан.
+          © {new Date().getFullYear()} Follow дараад Азын Жолоогоо Атга. Бүх эрх хуулиар хамгаалагдсан.
         </div>
       </div>
     </main>
