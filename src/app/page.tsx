@@ -6,6 +6,7 @@ import RaffleCheckButton from "@/components/RaffleCheckButton";
 
 import CopyAccountButton from "@/components/CopyAccountButton";
 import NewYearHero from "@/components/NewYearHero";
+import SiteBrand from "@/components/SiteBrand";
 import { NewYearBackground, SnowLayer } from "@/components/NewYearDecor";
 import { prisma } from "@/lib/prisma";
 
@@ -45,6 +46,12 @@ export default async function HomePage() {
     },
   });
 
+  // Hero-гийн "Сугалаа шалгах": хамгийн сүүлд эхэлсэн, ирц нь дүүрээгүй сугалаа
+  const currentRaffle =
+    raffles.find(
+      (r: any) => typeof r.totalTickets !== "number" || (r._count.tickets ?? 0) < r.totalTickets
+    ) ?? null;
+
   return (
     <main className="relative min-h-screen text-white overflow-hidden bg-black">
       {/* Шинэ жилийн минимал дэвсгэр + бүх хуудсаар унах цас */}
@@ -55,14 +62,7 @@ export default async function HomePage() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-8 lg:py-12">
         {/* Top bar */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 grid place-items-center rounded-xl border border-white/10 bg-white/5 backdrop-blur font-extrabold">
-              HC
-            </div>
-            <div className="font-extrabold tracking-tight">
-              Хурдан морь сугалаат худалдаа
-            </div>
-          </div>
+          <SiteBrand />
 
           <div className="flex items-center gap-3">
             <Link
@@ -79,7 +79,19 @@ export default async function HomePage() {
         </div>
 
         {/* Шинэ жилийн hero */}
-        <NewYearHero />
+        <NewYearHero
+          current={
+            currentRaffle
+              ? {
+                  id: currentRaffle.id,
+                  title: currentRaffle.title,
+                  payAccount: currentRaffle.payAccount,
+                  payBankLabel: currentRaffle.payBankLabel,
+                  fbUrl: currentRaffle.fbUrl,
+                }
+              : null
+          }
+        />
 
         {/* RAFFLES LIST */}
         <div className="mt-10">

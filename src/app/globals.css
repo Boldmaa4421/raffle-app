@@ -111,47 +111,55 @@ body {
 
 /* Hero */
 .ny-hero {
-  padding-top: 112px; /* утсан дээр мөчрийн доор текст эхэлнэ */
+  padding-top: 6px;
   padding-bottom: 8px;
 }
 @media (min-width: 640px) {
-  .ny-hero { padding-top: 48px; }
+  .ny-hero { padding-top: 10px; }
 }
 
-/* Гацуурын мөчир */
-.ny-fir {
+/* Hero-гийн хоёр талын жижиг гацуур мод */
+.ny-tree {
   position: absolute;
-  top: -8px;
-  width: clamp(128px, 40vw, 172px);
-  aspect-ratio: 430 / 300;
+  top: 0;
+  width: clamp(42px, 13vw, 54px);
+  height: auto;
   z-index: 5;
   pointer-events: none;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
+  animation: ny-tree-bob 4s ease-in-out infinite;
 }
+.ny-tree-left { left: 0; }
+.ny-tree-right { right: 0; animation-delay: -2s; }
 @media (min-width: 640px) {
-  .ny-fir { width: clamp(172px, 26vw, 360px); }
+  .ny-tree { top: 36px; width: clamp(70px, 11vw, 150px); }
 }
-.ny-fir-left { left: -18px; }
-.ny-fir-right { right: -18px; transform: scaleX(-1); }
-.ny-fir-sway {
-  transform-box: view-box;
-  transform-origin: 0px 0px;
-  animation: ny-sway 6s ease-in-out infinite;
+@keyframes ny-tree-bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
 }
-.ny-fir-right .ny-fir-sway { animation-delay: -3s; }
-@keyframes ny-sway {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(2.2deg); }
+.ny-light { animation: ny-light 1.8s ease-in-out infinite; }
+@keyframes ny-light {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
-.ny-bauble-swing {
-  transform-box: view-box;
-  animation: ny-swing 3.6s ease-in-out infinite;
+.ny-tree-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.9));
+  animation: ny-star-pulse 2.4s ease-in-out infinite;
 }
-@keyframes ny-swing {
-  0%, 100% { transform: rotate(-5deg); }
-  50% { transform: rotate(5deg); }
+@keyframes ny-star-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
 }
-.ny-bauble-glow { filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.55)); }
+.ny-inline-tree {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.98em;
+  vertical-align: -0.08em;
+  margin: 0 0.12em;
+}
 
 /* Гялалзах текст */
 .ny-shimmer {
@@ -214,6 +222,6 @@ body {
 /* Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид */
 @media (prefers-reduced-motion: reduce) {
   .ny-aurora, .ny-snow, .ny-spark, .ny-star, .ny-shimmer, .ny-gold-text,
-  .ny-fir-sway, .ny-bauble-swing, .ny-count-num { animation: none !important; }
+  .ny-tree, .ny-light, .ny-tree-star, .ny-count-num { animation: none !important; }
   .ny-star, .ny-snow { display: none; }
 }

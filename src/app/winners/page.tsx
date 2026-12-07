@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NewYearBackground, SnowLayer } from "@/components/NewYearDecor";
+import SiteBrand from "@/components/SiteBrand";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -25,14 +26,7 @@ export default async function WinnersPage() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-8 lg:py-12">
         {/* Top bar */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 grid place-items-center rounded-xl border border-white/10 bg-white/5 backdrop-blur font-extrabold">
-              HC
-            </div>
-            <div className="font-extrabold tracking-tight">
-              Хурдан морь сугалаат худалдаа
-            </div>
-          </div>
+          <SiteBrand />
 
           <Link
             href="/"
