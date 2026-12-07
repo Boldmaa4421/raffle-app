@@ -51,13 +51,13 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   });
 
   const header = [
-    "code",
-    "phoneE164",
-    "phoneRaw",
-    "purchasedAt",
-    "ticketCreatedAt",
-    "purchaseAmount",
-    "purchaseQty",
+    "Сугалааны код", // code
+    "Утасны дугаар", // phoneE164
+    "Гүйлгээний утга", // phoneRaw
+    "Гүйлгээний огноо", // purchasedAt
+    "Код үүссэн огноо", // ticketCreatedAt
+    "Худалдан авалтын дүн", // purchaseAmount
+    "Авсан сугалааны тоо", // purchaseQty
   ];
 
   const lines = [header.join(",")];
