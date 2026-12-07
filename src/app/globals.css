@@ -14,3 +14,148 @@ body {
   background: #f9fafb;
   color: #111827;
 }
+
+/* ================= Шинэ жилийн hero ================= */
+.ny-hero {
+  background: radial-gradient(120% 140% at 50% 0%, #1a237e 0%, #0d0b2a 45%, #050510 100%);
+  box-shadow: 0 20px 80px rgba(124, 77, 255, 0.18), inset 0 0 0 1px rgba(255, 215, 0, 0.08);
+}
+
+/* Aurora / гэрлийн долгион */
+.ny-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.ny-aurora-1 { width: 70%; height: 60%; left: -15%; top: -20%; background: #7c4dff; animation: ny-aurora-a 14s ease-in-out infinite alternate; }
+.ny-aurora-2 { width: 60%; height: 55%; right: -15%; top: 10%; background: #2f3fd8; animation: ny-aurora-b 17s ease-in-out infinite alternate; }
+.ny-aurora-3 { width: 55%; height: 45%; left: 25%; bottom: -25%; background: #FFD700; opacity: 0.28; animation: ny-aurora-c 12s ease-in-out infinite alternate; }
+@keyframes ny-aurora-a { to { transform: translate(18%, 12%) rotate(18deg) scale(1.15); } }
+@keyframes ny-aurora-b { to { transform: translate(-20%, -10%) rotate(-14deg) scale(1.1); } }
+@keyframes ny-aurora-c { to { transform: translate(-15%, -18%) scale(1.25); } }
+
+/* Алтан харвах од */
+.ny-star {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #FFD700, rgba(255, 215, 0, 0));
+  transform: rotate(-35deg);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  animation-name: ny-shoot;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+.ny-star::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #fff6c2;
+  box-shadow: 0 0 12px 4px rgba(255, 215, 0, 0.8);
+}
+@keyframes ny-shoot {
+  0% { opacity: 0; transform: rotate(-35deg) translateX(0); }
+  3% { opacity: 1; }
+  14% { opacity: 0; transform: rotate(-35deg) translateX(-320px); }
+  100% { opacity: 0; transform: rotate(-35deg) translateX(-320px); }
+}
+
+/* Мөнгөн цас: унах + анивчих */
+.ny-snow {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, #cfd8ff 55%, rgba(207, 216, 255, 0) 75%);
+  box-shadow: 0 0 6px rgba(220, 228, 255, 0.9);
+  pointer-events: none;
+  animation-name: ny-fall, ny-twinkle;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+@keyframes ny-fall {
+  from { transform: translate(0, -10px); }
+  to { transform: translate(var(--drift, 0px), 520px); }
+}
+@keyframes ny-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* Жижиг гялбаа */
+.ny-spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgba(255, 215, 0, 0.6);
+  pointer-events: none;
+  animation: ny-twinkle 3s ease-in-out infinite;
+}
+
+/* Гялалзах текст */
+.ny-shimmer {
+  background: linear-gradient(100deg, #b8a24a 0%, #FFD700 30%, #ffffff 50%, #FFD700 70%, #b8a24a 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ny-shimmer 3.5s linear infinite;
+}
+.ny-gold-text {
+  background: linear-gradient(100deg, #FFD700 0%, #fff3b0 25%, #FFD700 50%, #c9a400 75%, #FFD700 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 28px rgba(255, 215, 0, 0.3));
+  animation: ny-shimmer 5s linear infinite;
+}
+@keyframes ny-shimmer {
+  from { background-position: 125% 0; }
+  to { background-position: -125% 0; }
+}
+
+/* Гацуурын мөчир — зөөлөн найгана */
+.ny-branch {
+  position: absolute;
+  top: -6px;
+  width: 190px;
+  height: 95px;
+  z-index: 5;
+  pointer-events: none;
+  animation: ny-sway 5s ease-in-out infinite;
+}
+.ny-branch-left { left: -10px; transform-origin: 0% 0%; }
+.ny-branch-right { right: -10px; transform-origin: 100% 0%; animation-delay: -2.5s; }
+.ny-branch-right svg { transform: scaleX(-1); }
+@keyframes ny-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3.5deg); }
+}
+.ny-branch-right { animation-name: ny-sway-r; }
+@keyframes ny-sway-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3.5deg); }
+}
+.ny-bauble { filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.7)); animation: ny-twinkle 2.6s ease-in-out infinite; }
+
+@media (max-width: 640px) {
+  .ny-branch { width: 120px; height: 60px; }
+}
+
+/* Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид */
+@media (prefers-reduced-motion: reduce) {
+  .ny-aurora, .ny-star, .ny-snow, .ny-spark, .ny-shimmer, .ny-gold-text, .ny-branch, .ny-bauble { animation: none !important; }
+  .ny-star { display: none; }
+}

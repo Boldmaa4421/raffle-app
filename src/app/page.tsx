@@ -5,6 +5,7 @@ import HomeLookup from "../components/HomeLookup";
 import RaffleCheckButton from "@/components/RaffleCheckButton";
 
 import CopyAccountButton from "@/components/CopyAccountButton";
+import NewYearHero from "@/components/NewYearHero";
 import { prisma } from "@/lib/prisma";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "";
@@ -80,9 +81,8 @@ export default async function HomePage() {
           </div>
         </div>
 
-
-
-        
+        {/* Шинэ жилийн hero */}
+        <NewYearHero />
 
         {/* RAFFLES LIST */}
         <div className="mt-10">
