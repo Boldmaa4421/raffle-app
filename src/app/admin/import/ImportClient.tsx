@@ -11,6 +11,7 @@ type SkippedPreviewRow = {
   reason: string;
   phoneRaw?: string;
   paid?: number;
+  qty?: number;
   diff?: number;
   ticketPrice?: number;
 };
@@ -28,6 +29,7 @@ type ImportResult = {
   duplicateSkipped?: number;
 
   skippedPreview?: SkippedPreviewRow[];
+  skippedAll?: SkippedPreviewRow[];
 };
 
 export default function ImportClient() {
@@ -39,6 +41,9 @@ export default function ImportClient() {
   const [fileName, setFileName] = useState("");
   const [importing, setImporting] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
+  // Excel татахад эх мөрийн огноо/дүн/утгыг харуулахын тулд хадгална
+  const [lastRows, setLastRows] = useState<Row[]>([]);
+  const [lastFileName, setLastFileName] = useState("");
 
   const pickFile = () => inputRef.current?.click();
 
@@ -170,6 +175,9 @@ export default function ImportClient() {
         return;
       }
 
+      setLastRows(rows);
+      setLastFileName(file.name);
+
       const res = await fetch("/api/admin/import", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -218,6 +226,44 @@ export default function ImportClient() {
 
   const fmt = (n?: number) =>
     typeof n === "number" ? new Intl.NumberFormat("mn-MN").format(n) : "-";
+
+  // Буцаагдсан мөрүүдийг Excel (.xlsx) болгон татах
+  const downloadSkipped = () => {
+    const list = result?.skippedAll ?? result?.skippedPreview ?? [];
+    if (!list.length) return;
+
+    const fmtDate = (v: any) => {
+      if (typeof v === "number") {
+        // Excel serial огноо → текст
+        const d = new Date(Math.round((v - 25569) * 86400000));
+        return d.toISOString().replace("T", " ").slice(0, 19);
+      }
+      return String(v ?? "");
+    };
+
+    const data = list.map((s) => {
+      const src = lastRows[s.row - 2];
+      return {
+        "Excel мөр": s.row,
+        "Шалтгаан": s.reason,
+        "Огноо": src ? fmtDate(src.purchasedAt) : "",
+        "Гүйлгээний дүн": src?.amount ?? s.paid ?? "",
+        "Гүйлгээний утга": src ? String(src.phone ?? "") : s.phoneRaw ?? "",
+        "Утас (уншсан)": s.phoneRaw ?? "",
+        "Төлсөн дүн": s.paid ?? "",
+        "Тоо": s.qty ?? "",
+        "Зөрүү": s.diff ?? "",
+        "Сугалааны үнэ": s.ticketPrice ?? "",
+      };
+    });
+
+    const ws = XLSX.utils.json_to_sheet(data);
+    ws["!cols"] = [8, 34, 20, 14, 40, 16, 12, 6, 10, 14].map((wch) => ({ wch }));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Буцаагдсан");
+    const base = (lastFileName || "import").replace(/\.[^.]+$/, "");
+    XLSX.writeFile(wb, `${base}_butsaagdsan.xlsx`);
+  };
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
@@ -299,6 +345,17 @@ export default function ImportClient() {
               Давхардсан (алгассан): <b>{result.duplicateSkipped ?? 0}</b>
             </div>
           </div>
+
+          {((result.skippedAll ?? result.skippedPreview)?.length ?? 0) > 0 && (
+            <button
+              type="button"
+              onClick={downloadSkipped}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 font-extrabold text-black hover:bg-emerald-400"
+            >
+              ⬇ Буцаагдсан мөрүүдийг Excel-ээр татах (
+              {(result.skippedAll ?? result.skippedPreview)!.length})
+            </button>
+          )}
 
           {(result.skippedPreview?.length ?? 0) > 0 && (
             <div className="mt-4">

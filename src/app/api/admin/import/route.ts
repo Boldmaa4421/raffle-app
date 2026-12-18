@@ -662,6 +662,8 @@ if (!parsed.ok || !parsed.phoneE164) {
       skippedCount: skipped.length,
       overpayPreview,
       skippedPreview: skipped.slice(0, 500),
+      // Excel татахад: буцаагдсан бүх мөр (raw-гүй)
+      skippedAll: skipped.map(({ raw, ...s }) => s),
     });
   } catch (e: any) {
     console.error(e);
