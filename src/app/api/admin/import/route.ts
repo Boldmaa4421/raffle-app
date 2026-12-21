@@ -137,6 +137,8 @@ function hasForeignPhoneHint(text: string) {
   return false;
 }
 
+const ATM_NO_PHONE = "утас олдсонгүй (ATM)";
+
 /**
  * ✅ Утас parse (Монгол + гадаад)
  * - Монгол: 8 оронтой (space, dash, text байж болно) -> normalizePhoneE164
@@ -152,6 +154,21 @@ function parsePhone(raw: any): {
 
   if (!original) return { ok: false, phoneRaw: "", reason: "хоосон" };
   if (!/\d/.test(original)) return { ok: false, phoneRaw: original, reason: "дан текст" };
+
+  // ATM шилжүүлэг: "TRF=0082...-****XX2669-ATM1023>Orkhon 80805279"
+  // ">"-ийн өмнөх тоонууд утас БИШ. Зөвхөн ард нь байгаа эхний 8 оронтой MN дугаарыг авна.
+  if (/TRF=/i.test(original) && original.includes(">")) {
+    const after = original.slice(original.indexOf(">") + 1);
+    const m = after.match(/(?<!\d)[6-9]\d{7}(?!\d)/);
+    if (!m) return { ok: false, phoneRaw: original, reason: ATM_NO_PHONE };
+    return { ok: true, phoneE164: phoneKeyFromDigits(m[0]), phoneRaw: original };
+  }
+
+  // Зайтай бичсэн дугаар: "88 61 7682", "8929 1443" (зөвхөн цифр + зай, нийт 8 цифр)
+  if (/^[\d ]+$/.test(original)) {
+    const d = original.replace(/ /g, "");
+    if (d.length === 8) return { ok: true, phoneE164: phoneKeyFromDigits(d), phoneRaw: original };
+  }
 
   // 0) Огноо/цагийг урьдчилж цэвэрлэнэ (андуурал багасгана)
   const s = original
@@ -365,7 +382,7 @@ const parsed = parsePhone(phoneCell);
 
 // ✅ УТАС ОЛДСОНГҮЙ БОЛ — зөвхөн энэ үед bank/тайлбар гэдгийг ялгаад skip хийнэ
 if (!parsed.ok || !parsed.phoneE164) {
-  if (looksLikeBankAccount(phoneText)) {
+  if (parsed.reason !== ATM_NO_PHONE && looksLikeBankAccount(phoneText)) {
     skipped.push({
       row: excelRow,
       reason: "данс/банк/тайлбар мөр",
