@@ -164,6 +164,14 @@ function parsePhone(raw: any): {
     return { ok: true, phoneE164: phoneKeyFromDigits(m[0]), phoneRaw: original };
   }
 
+  // Хойд Америк (+1): утга бүхэлдээ "XXX XXX-XXXX" эсвэл "1XXXXXXXXXX" хэлбэртэй бол
+  if (/^\(?\d{3}\)?[ -]\d{3}[ -]\d{4}$/.test(original)) {
+    return { ok: true, phoneE164: `+1${original.replace(/\D/g, "")}`, phoneRaw: original };
+  }
+  if (/^1\d{10}$/.test(original)) {
+    return { ok: true, phoneE164: `+${original}`, phoneRaw: original };
+  }
+
   // Зайтай бичсэн дугаар: "88 61 7682", "8929 1443" (зөвхөн цифр + зай, нийт 8 цифр)
   if (/^[\d ]+$/.test(original)) {
     const d = original.replace(/ /g, "");
