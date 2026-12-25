@@ -164,12 +164,15 @@ function parsePhone(raw: any): {
     return { ok: true, phoneE164: phoneKeyFromDigits(m[0]), phoneRaw: original };
   }
 
-  // Хойд Америк (+1): утга бүхэлдээ "XXX XXX-XXXX" эсвэл "1XXXXXXXXXX" хэлбэртэй бол
-  if (/^\(?\d{3}\)?[ -]\d{3}[ -]\d{4}$/.test(original)) {
-    return { ok: true, phoneE164: `+1${original.replace(/\D/g, "")}`, phoneRaw: original };
-  }
-  if (/^1\d{10}$/.test(original)) {
-    return { ok: true, phoneE164: `+${original}`, phoneRaw: original };
+  // Гадаад дугаар: утга бүхэлдээ ганц дугаар (цифр + зай/зураас/хаалт), 10–15 цифртэй бол
+  // ЯГ БАЙГААГААР нь хадгална (+1 гэх мэт юу ч залгахгүй, дотроос нь MN дугаар таслахгүй).
+  // Ж: "367 267-3526" -> +3672673526. Сайтын хайлттай ижил түлхүүр (phoneKeyFromDigits).
+  // +/00-ээр эхэлсэн, эсвэл дотор нь тусдаа 8 оронтой MN дугаар байвал хуучин логикоор.
+  if (/^[\d\s\-()]+$/.test(original) && !/(?<!\d)[5-9]\d{7}(?!\d)/.test(original)) {
+    const d = original.replace(/\D/g, "");
+    if (d.length >= 10 && d.length <= 15 && !d.startsWith("00")) {
+      return { ok: true, phoneE164: phoneKeyFromDigits(d), phoneRaw: original };
+    }
   }
 
   // Зайтай бичсэн дугаар: "88 61 7682", "8929 1443" (зөвхөн цифр + зай, нийт 8 цифр)
